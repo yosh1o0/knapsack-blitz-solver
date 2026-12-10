@@ -17,6 +17,10 @@ than W are dropped before solving. No network, no files."""
 
 import sys
 
+# Largest DP table (in cells) a strategy may build before the solver
+# prefers a cheaper-shaped strategy instead.
+DP_BUDGET = 30_000_000
+
 
 def solve_capacity(items, cap):
     dp = [0] * (cap + 1)
@@ -94,9 +98,9 @@ def solve_case(items, cap):
     n = len(kept)
     cost_cap = n * cap
     cost_val = n * sum(v for _, v in kept)
-    if cost_cap <= 30_000_000 and cost_cap <= cost_val:
+    if cost_cap <= DP_BUDGET and cost_cap <= cost_val:
         return base + solve_capacity(kept, cap)
-    if cost_val <= 30_000_000:
+    if cost_val <= DP_BUDGET:
         return base + solve_value(kept, cap)
     if n <= 44:
         return base + solve_mitm(kept, cap)
